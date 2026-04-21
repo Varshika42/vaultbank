@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultBank — Register</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="page-bg">
+    <div class="card login-card">
+
+        <div class="card-logo">
+            <div class="logo-shield">🏦</div>
+        </div>
+
+        <h1 class="card-title">Create Account</h1>
+        <p class="card-subtitle">Open your secure vault account in seconds.</p>
+
+        <div id="alert-msg" class="alert hidden"></div>
+
+        <div class="input-group">
+            <label>FULL NAME</label>
+            <input type="text" id="name" placeholder="John Doe" autocomplete="name">
+            <span class="input-error" id="name-err"></span>
+        </div>
+
+        <div class="input-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="name@privatebank.com" autocomplete="email">
+            <span class="input-error" id="email-err"></span>
+        </div>
+
+        <div class="input-group">
+            <label>PASSWORD</label>
+            <div class="input-wrap">
+                <input type="password" id="password" placeholder="Min. 6 characters" autocomplete="new-password">
+                <button type="button" class="show-hide" id="toggle-pw">SHOW</button>
+            </div>
+            <span class="input-error" id="pw-err"></span>
+        </div>
+
+        <div class="input-group">
+            <label>CONFIRM PASSWORD</label>
+            <div class="input-wrap">
+                <input type="password" id="confirm-password" placeholder="Repeat password" autocomplete="new-password">
+                <button type="button" class="show-hide" id="toggle-cpw">SHOW</button>
+            </div>
+            <span class="input-error" id="cpw-err"></span>
+        </div>
+
+        <button class="btn-primary" id="register-btn" onclick="register()">
+            <span id="reg-text">Create Account</span>
+            <span id="reg-spinner" class="spinner hidden"></span>
+        </button>
+
+        <div class="secure-badge">
+            <span class="lock-icon">🔒</span>
+            END-TO-END ENCRYPTED SESSION
+        </div>
+
+        <p class="switch-page">
+            Already have an account? <a href="login.html">Sign in here</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

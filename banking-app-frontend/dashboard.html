@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultBank — Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash-body">
+
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <span class="brand-icon">🏦</span>
+        <span class="brand-name">VaultBank</span>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="nav-avatar">JD</div>
+        <div class="user-meta">
+            <div class="user-name" id="nav-name">Loading…</div>
+            <div class="user-tag">Account Holder</div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="overview">
+            <span class="nav-ico">⊞</span> Overview
+        </button>
+        <button class="nav-btn" data-tab="deposit">
+            <span class="nav-ico">↑</span> Deposit
+        </button>
+        <button class="nav-btn" data-tab="withdraw">
+            <span class="nav-ico">↓</span> Withdraw
+        </button>
+        <button class="nav-btn" data-tab="history">
+            <span class="nav-ico">☰</span> Transactions
+        </button>
+        <button class="nav-btn" data-tab="settings">
+            <span class="nav-ico">⚙</span> Settings
+        </button>
+    </nav>
+
+    <button class="logout-btn" id="logout-btn">
+        <span>⏻</span> Sign Out
+    </button>
+</aside>
+
+
+<header class="topbar">
+    <button class="hamburger" id="hamburger">☰</button>
+    <div class="topbar-brand">🏦 VaultBank</div>
+    <button class="topbar-logout" id="topbar-logout">⏻</button>
+</header>
+
+
+<main class="dash-main">
+
+    
+    <section class="tab active" id="tab-overview">
+        <div class="page-header">
+            <h2>Hello, <span id="greet-name">there</span> </h2>
+            <p>Here's your account at a glance</p>
+        </div>
+
+        
+        <div class="balance-hero">
+            <div class="balance-hero-top">
+                <div>
+                    <div class="bh-label">TOTAL BALANCE</div>
+                    <div class="bh-amount" id="hero-balance">₹0.00</div>
+                </div>
+                <div class="bh-badge">Active</div>
+            </div>
+            <div class="bh-sep"></div>
+            <div class="bh-bottom">
+                <div>
+                    <div class="bh-sub-label">Account ID</div>
+                    <div class="bh-sub-val" id="hero-id">—</div>
+                </div>
+                <div class="bh-right">
+                    <div class="bh-sub-label">Account Type</div>
+                    <div class="bh-sub-val">Savings</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="quick-row">
+            <button class="quick-card deposit-qc" data-tab="deposit">
+                <span class="qc-icon">↑</span>
+                <span>Deposit</span>
+            </button>
+            <button class="quick-card withdraw-qc" data-tab="withdraw">
+                <span class="qc-icon">↓</span>
+                <span>Withdraw</span>
+            </button>
+            <button class="quick-card history-qc" data-tab="history">
+                <span class="qc-icon">☰</span>
+                <span>History</span>
+            </button>
+        </div>
+
+        
+        <div class="panel">
+            <div class="panel-head">
+                <span>Recent Activity</span>
+                <button class="link-btn" data-tab="history">View all →</button>
+            </div>
+            <div id="recent-list">
+                <div class="empty-msg">No transactions yet.</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab" id="tab-deposit">
+        <div class="page-header">
+            <h2>Deposit Money</h2>
+            <p>Add funds instantly — no delays</p>
+        </div>
+
+        <div class="action-panel">
+            <div class="action-icon dep-icon">↑</div>
+            <div id="dep-alert" class="alert hidden"></div>
+
+            <div class="input-group">
+                <label>AMOUNT (₹)</label>
+                <div class="input-wrap amount-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input type="number" id="dep-amount" placeholder="0.00" min="1" step="0.01">
+                </div>
+                <span class="input-error" id="dep-err"></span>
+            </div>
+
+            <div class="preset-row">
+                <button class="preset" data-val="500">₹500</button>
+                <button class="preset" data-val="1000">₹1,000</button>
+                <button class="preset" data-val="5000">₹5,000</button>
+                <button class="preset" data-val="10000">₹10,000</button>
+            </div>
+
+            <button class="btn-primary" id="dep-btn">
+                <span id="dep-btn-txt">Deposit Funds</span>
+                <span id="dep-spin" class="spinner hidden"></span>
+            </button>
+        </div>
+    </section>
+
+    
+    <section class="tab" id="tab-withdraw">
+        <div class="page-header">
+            <h2>Withdraw Money</h2>
+            <p>Transfer funds from your account</p>
+        </div>
+
+        <div class="action-panel">
+            <div class="action-icon wd-icon">↓</div>
+
+            <div class="avail-balance">
+                Available Balance: <strong id="wd-balance">₹0.00</strong>
+            </div>
+
+            <div id="wd-alert" class="alert hidden"></div>
+
+            <div class="input-group">
+                <label>AMOUNT (₹)</label>
+                <div class="input-wrap amount-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input type="number" id="wd-amount" placeholder="0.00" min="1" step="0.01">
+                </div>
+                <span class="input-error" id="wd-err"></span>
+            </div>
+
+            <div class="preset-row">
+                <button class="preset" data-val="500">₹500</button>
+                <button class="preset" data-val="1000">₹1,000</button>
+                <button class="preset" data-val="5000">₹5,000</button>
+                <button class="preset" data-val="10000">₹10,000</button>
+            </div>
+
+            <button class="btn-primary wd-btn-color" id="wd-btn">
+                <span id="wd-btn-txt">Withdraw Funds</span>
+                <span id="wd-spin" class="spinner hidden"></span>
+            </button>
+        </div>
+    </section>
+
+    
+    <section class="tab" id="tab-history">
+        <div class="page-header">
+            <h2>Transaction History</h2>
+            <p>All your account activity</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <span>All Transactions</span>
+                <div class="filter-tabs">
+                    <button class="filter active" data-filter="ALL">All</button>
+                    <button class="filter" data-filter="DEPOSIT">Deposits</button>
+                    <button class="filter" data-filter="WITHDRAW">Withdrawals</button>
+                </div>
+            </div>
+            <div id="txn-list">
+                <div class="empty-msg">Loading…</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab" id="tab-settings">
+        <div class="page-header">
+            <h2>Settings</h2>
+            <p>Manage your account preferences</p>
+        </div>
+
+        
+        <div class="profile-card">
+            <div class="avatar lg" id="settings-avatar">JD</div>
+            <div>
+                <div class="profile-name" id="settings-name">—</div>
+                <div class="profile-email" id="settings-email">—</div>
+            </div>
+        </div>
+
+        
+        <div class="panel">
+            <div class="panel-head"><span>Change Password</span></div>
+            <div id="pw-alert" class="alert hidden"></div>
+
+            <div class="input-group">
+                <label>CURRENT PASSWORD</label>
+                <div class="input-wrap">
+                    <input type="password" id="old-pw" placeholder="Your current password">
+                    <button type="button" class="show-hide" id="tog-old">SHOW</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>NEW PASSWORD</label>
+                <div class="input-wrap">
+                    <input type="password" id="new-pw" placeholder="Min. 6 characters">
+                    <button type="button" class="show-hide" id="tog-new">SHOW</button>
+                </div>
+                <span class="input-error" id="npw-err"></span>
+            </div>
+
+            <button class="btn-primary" id="pw-btn">
+                <span id="pw-btn-txt">Update Password</span>
+                <span id="pw-spin" class="spinner hidden"></span>
+            </button>
+        </div>
+
+        
+        <div class="danger-panel">
+            <h4>Session</h4>
+            <button class="btn-danger" id="settings-logout">Sign Out of Account</button>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
